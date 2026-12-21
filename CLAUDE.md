@@ -108,6 +108,15 @@ reports drift and exits 1. Serving users a file
 that works is `eavs_download()`'s job, and that one is right to prefer the
 mirror. Two different questions, two different URL policies.
 
+It also reads the EAC's datasets page (added 2026-12-21), because a checksum
+cannot see a revision posted at a new URL while the old file stays up, which is
+how the EAC usually does it. Any linked data file that is neither pinned nor in
+`data-raw/datasets_page_known.txt` fails the check, as does a pinned file the
+page no longer links or a page that cannot be read. After looking at a reported
+file, pin it or add its URL to that list. Filenames mislead: the 2020 files named
+"V2" are the EAC's Version 1.1, older than the pinned 1.2, so go by the version
+and date the page gives.
+
 Done: scaffold, cache/download, read, recode, manifest, dictionary, harmonize,
 items, load, jurisdictions, aggregate, rate, flags, unit tests, READMEs, manifest
 drift script, the shared `metadata/`, the Python package, the data mirror,
@@ -704,7 +713,8 @@ which is **gitignored**—re-download via the scripts if absent.
   comment is the fact list for jurisdiction quirks; it asserts exact published
   row counts per year.
 - `Rscript data-raw/check_manifest.R`—verifies the files the EAC still
-  publishes match the manifest checksums. Run it manually every few weeks;
+  publishes match the manifest checksums and that its datasets page links
+  nothing unreviewed. Run it manually every few weeks;
   there is no CI to run it.
 
 **Adding a survey year:** add its rows to `data-raw/manifest.R` (verify the URLs
