@@ -1,0 +1,116 @@
+# Data files linked from the EAC's datasets page that have been looked at and are
+# deliberately not pinned in the manifest: older versions, other formats,
+# codebooks, and cycles before 2016. data-raw/check_manifest.R fails on any
+# linked file that is neither here nor in the manifest. One decoded URL per line.
+# First reviewed 2026-12-21.
+#
+# The 2020 EAVS files named "V2" are what the page calls Version 1.1 (October
+# 2021). The manifest pins Version 1.2 (December 2023), which supersedes them.
+https://www.eac.gov/sites/default/files/2019-10/EAVS 2018 for Public Release v1.1 SAS.zip
+https://www.eac.gov/sites/default/files/2019-10/EAVS_2018_for_Public_Release_nolabel v1.1.csv
+https://www.eac.gov/sites/default/files/2019-10/EAVS_2018_for_Public_Release_v1.1.dta.zip
+https://www.eac.gov/sites/default/files/2019-10/EAVS_2018_for_Public_Release_v1.1.xlsx
+https://www.eac.gov/sites/default/files/2021-08/2020_EAVS_Codebook.xlsx
+https://www.eac.gov/sites/default/files/2021-08/2020_EAVS_for_Public_Release_nolabel[1].csv
+https://www.eac.gov/sites/default/files/2021-08/2020_EAVS_for_Public_Release[1].xlsx
+https://www.eac.gov/sites/default/files/2021-08/2020_Policy_Survey_Codebook.xlsx
+https://www.eac.gov/sites/default/files/2023-06/2022_EAVS_Codebook.xlsx
+https://www.eac.gov/sites/default/files/2023-06/2022_EAVS_for_Public_Release_nolabel_V1_CSV.zip
+https://www.eac.gov/sites/default/files/2023-06/2022_EAVS_for_Public_Release_V1_DTA.zip
+https://www.eac.gov/sites/default/files/2023-06/2022_EAVS_for_Public_Release_V1.xlsx
+https://www.eac.gov/sites/default/files/2023-06/2022_Policy_Survey_Codebook.xlsx
+https://www.eac.gov/sites/default/files/2023-06/2022_Policy_Survey_for_Public_Release_nolabel_V1_CSV.zip
+https://www.eac.gov/sites/default/files/2023-06/2022_Policy_Survey_for_Public_Release_V1_DTA.zip
+https://www.eac.gov/sites/default/files/2023-07/2022_EAVS_for_Public_Release_V1_0.zip
+https://www.eac.gov/sites/default/files/2023-07/2022_EAVS_for_Public_Release_V1.zip
+https://www.eac.gov/sites/default/files/2023-07/2022_Policy_Survey_for_Public_Release_V1.zip
+https://www.eac.gov/sites/default/files/2023-07/2022_Policy_Survey_for_Public_Release.zip
+https://www.eac.gov/sites/default/files/2023-09/2022_Policy_Survey_for_Public_Release_V1.xlsx
+https://www.eac.gov/sites/default/files/2023-10/2022_EAVS_Data_Interactive_ZIP.zip
+https://www.eac.gov/sites/default/files/2023-10/EAVS_2022_Data_Interactive_Raw_Data.xlsx
+https://www.eac.gov/sites/default/files/2023-12/2020_EAVS_for_Public_Release_V1.2_DTA.zip
+https://www.eac.gov/sites/default/files/2023-12/2020_EAVS_for_Public_Release_V1.2_SAS.zip
+https://www.eac.gov/sites/default/files/2023-12/2020_EAVS_for_Public_Release_V1.2_SPSS.zip
+https://www.eac.gov/sites/default/files/2023-12/2022_EAVS_for_Public_Release_V1.1_DTA.zip
+https://www.eac.gov/sites/default/files/2023-12/2022_EAVS_for_Public_Release_V1.1_SAS.zip
+https://www.eac.gov/sites/default/files/2023-12/2022_EAVS_for_Public_Release_V1.1_SPSS.zip
+https://www.eac.gov/sites/default/files/2023-12/2022_Policy_Survey_for_Public_Release_SAS.zip
+https://www.eac.gov/sites/default/files/2023-12/2022_Policy_Survey_for_Public_Release_V2_DTA.zip
+https://www.eac.gov/sites/default/files/2023-12/2022_Policy_Survey_for_Public_Release_V2_SPSS.zip
+https://www.eac.gov/sites/default/files/2023-12/EAVS_2016_for_Public_Release_V1.1_DTA.zip
+https://www.eac.gov/sites/default/files/2023-12/EAVS_2016_for_Public_Release_V1.1_SPSS.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx
+https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_nolabel_V1_csv.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1_SAS.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1_xlsx.xlsx
+https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1.dta_.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1.sav_.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_Policy_Survey_Codebook.xlsx
+https://www.eac.gov/sites/default/files/2025-06/2024_Policy_Survey_for_Public_Release_nolabel_V1_csv.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_Policy_Survey_for_Public_Release_V1_SAS.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_Policy_Survey_for_Public_Release_V1_xlsx.xlsx
+https://www.eac.gov/sites/default/files/2025-06/2024_Policy_Survey_for_Public_Release_V1.dta_.zip
+https://www.eac.gov/sites/default/files/2025-06/2024_Policy_Survey_for_Public_Release_V1.sav_.zip
+https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2_dta.zip
+https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2_SAS.zip
+https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2_sav.zip
+https://www.eac.gov/sites/default/files/2026-02/2024_Policy_Survey_for_Public_Release_V2_dta.zip
+https://www.eac.gov/sites/default/files/2026-02/2024_Policy_Survey_for_Public_Release_V2_SAS.zip
+https://www.eac.gov/sites/default/files/2026-02/2024_Policy_Survey_for_Public_Release_V2_sav.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2012EAVS_NVRAData.xlsx
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2012EAVS_UOCAVAData.xls
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2014 Statutory Overview Dataset A-I.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2014 Statutory Overview Dataset J-N.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2014 Statutory Overview Dataset O-Z.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2014_EAVS_DBF_Files1.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2014_EAVS_Excel_Files1.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/1/2014_EAVS_SPSS_Files.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/2004 Election Administration and Voting Survey Report EAVS with tables.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/Final EAVS Data - Sections C to F_DBF.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/Final EAVS Data - Sections C to F_EXCEL.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/Final EAVS Data - Sections C to F_SPSS.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/FINAL2012StatutoryOverviews - A to I.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/FINAL2012StatutoryOverviews - J to N.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/FINAL2012StatutoryOverviews - O to Z.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/IL_2010 NVRA Data (UPDATED)3.xls
+https://www.eac.gov/sites/default/files/eac_assets/1/28/Statutory_Overview_Datasets_a-m.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/Statutory_Overview_Datasets_n-z.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/28/TX_2010 NVRA_SectionA_Resubmitted.xls
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2006 UOCAVA Survey All Data.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2007-2008 NVRA Data for Kentucky KY only.xls
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2008 eavs dbf august 11 2010.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2008 eavs sas august 11 2010.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2008 eavs xls august 11 2010.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2008_statutory_overview_dataset.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2010EAVS_A_Final.xls
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2016_Statutory_Overview_AK-KS.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2016_Statutory_Overview_KY-NY.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2016_Statutory_Overview_OH-WY.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2018_EAVS_and_Policy_Survey_Online_Appendices_-_Descriptive_Tables.xlsx
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2018_EAVS_Codebook.xlsx
+https://www.eac.gov/sites/default/files/eac_assets/1/6/2018_EAVS_Policy_Survey_Codebook.xlsx
+https://www.eac.gov/sites/default/files/eac_assets/1/6/DBF Files.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/EAVS_2018_for_Public_Release_nolabel.csv
+https://www.eac.gov/sites/default/files/eac_assets/1/6/EAVS_2018_for_Public_Release.dta.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/EAVS_2018_for_Public_Release.xlsx
+https://www.eac.gov/sites/default/files/eac_assets/1/6/EAVS_2018_sas.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/EAVS_PolicySurvey_2018_for_Public_Release.dta.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/EAVSPolicySurvey_2018_sas.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/Excel Files-Part 1.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/Excel Files-Part 2.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/FINAL_UOCAVAData1.xlsx
+https://www.eac.gov/sites/default/files/eac_assets/1/6/Illinois_2008_Data_All_Categories.xls
+https://www.eac.gov/sites/default/files/eac_assets/1/6/SPSS Files.zip
+https://www.eac.gov/sites/default/files/eac_assets/1/6/State Data Tables 2004 UOCAVA Survey.zip
+https://www.eac.gov/sites/default/files/EAVS 2020/2020_EAVS_for_Public_Release_nolabel_V2.csv
+https://www.eac.gov/sites/default/files/EAVS 2020/2020_EAVS_for_Public_Release_V2.xlsx
+https://www.eac.gov/sites/default/files/powerbi/2020 EAVS Data Viz FINAL.pbix.zip
+https://www.eac.gov/sites/default/files/Research/EAVS_2016_Final_Data_for_Public_Release_v2.csv.zip
+https://www.eac.gov/sites/default/files/Research/EAVS_2016_Final_Data_for_Public_Release_v2.dta.zip
+https://www.eac.gov/sites/default/files/Research/EAVS_2016_Final_Data_for_Public_Release_v2.sav.zip
+https://www.eac.gov/sites/default/files/Research/EAVS_2016_Final_Data_for_Public_Release_v4_xls1.zip
+https://www.eac.gov/sites/default/files/Research/EAVS_2018_for_Public_Release_Updates.csv
+https://www.eac.gov/sites/default/files/Research/EAVS_2018_for_Public_Release_Updates.xlsx
+https://www.eac.gov/sites/default/files/Research/EAVS_2018_for_Public_Release_Updates3.dta.zip
+https://www.eac.gov/sites/default/files/Research/EAVS_2018_Public_for_Release_Updates3.sav.zip
+https://www.eac.gov/sites/default/files/Research/SAS.zip
