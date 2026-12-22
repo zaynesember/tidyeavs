@@ -81,6 +81,12 @@ METRICS = {
     "uocava_counted_rate": lambda p: _pair_rate(p, "uocava_counted", "uocava_returned"),
     "uocava_rejected_rate": lambda p: _pair_rate(p, "uocava_rejected", "uocava_returned"),
     "partic_in_person_ed_share": lambda p: _mode_share(p, "partic_in_person_ed"),
+    "reg_source_dmv": lambda p: p["reg_source_dmv"].sum(),
+    "reg_source_automatic": lambda p: p["reg_source_automatic"].sum(),
+    "reg_removed_no_response_share": lambda p: _pair_rate(
+        p, "reg_removed_no_response", "reg_removed_total"
+    ),
+    "reg_removed_moved_share": lambda p: _pair_rate(p, "reg_removed_moved", "reg_removed_total"),
     "reg_new_valid_share": lambda p: _pair_rate(p, "reg_new_valid", "reg_forms_received"),
 }
 
@@ -109,6 +115,11 @@ def test_matches_published_figure(panels, row):
     elif row["relation"] == "lt":
         assert got < expected, (
             f"{row['metric']} = {got:,.2f}, expected < {expected:,.2f}. "
+            f"Source: {row['source']} — {row['note']}"
+        )
+    elif row["relation"] == "eq":
+        assert got == expected, (
+            f"{row['metric']} = {got:,.2f}, expected exactly {expected:,.2f}. "
             f"Source: {row['source']} — {row['note']}"
         )
     else:

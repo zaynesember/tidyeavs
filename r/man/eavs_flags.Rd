@@ -47,8 +47,8 @@ Runs a set of arithmetic checks over a harmonized panel and returns one row
 per flagged observation. Three kinds: subparts summing past a total (see
 \link{eavs_checks}), a value swinging by more than \code{swing_factor} against the same
 jurisdiction's previous cycle, and the reporting anomalies recorded in
-\link{eavs_known_anomalies}, which arithmetic cannot catch because the numbers
-reconcile internally.
+\link{eavs_known_anomalies}, which arithmetic often cannot catch because the
+numbers reconcile internally.
 }
 \section{These are flags, not errors}{
 

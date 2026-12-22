@@ -51,9 +51,10 @@ Five are hand-edited and are the authoritative source for what they describe:
 
 - **`reference_totals.csv`**—figures quoted from the EAC's own published
   reports, which both test suites assert against. Each row carries the `source`
-  it came from, down to the report and page, and the `relation` (`gt` or `lt`)
-  the report's wording supports: the reports state bounds like "over 158 million"
-  rather than exact totals, so the tests assert bounds. Add rows only with a
+  it came from, down to the report and page, and the `relation` (`gt`, `lt`,
+  or `eq`) the report's wording supports: the reports mostly state bounds like
+  "over 158 million", so the tests assert bounds, and `eq` is for the few figures
+  printed in full. Add rows only with a
   citation you have actually read. A fabricated reference figure would
   manufacture confidence in exactly the numbers this package exists to get right,
   which is worse than having no check at all.

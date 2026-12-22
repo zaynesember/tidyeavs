@@ -44,7 +44,7 @@ table(flags$kind)
 
 A **sum** flag says subparts add up past their total. A **swing** flag says a
 value moved implausibly against the same jurisdiction's previous cycle. A
-**known_anomaly** flag says something no arithmetic can catch: a state answered
+**known_anomaly** flag says something arithmetic often cannot: a state answered
 a question in a way that makes its value incomparable, verified against the
 published file and recorded in `eavs_known_anomalies`.
 
@@ -54,7 +54,7 @@ check's `note` spells out.
 
 ## Triage: filter to your concepts first
 
-Nobody reads 16,000 flags. Filter to the concepts your analysis touches:
+Nobody reads 25,000 flags. Filter to the concepts your analysis touches:
 
 ```{r triage}
 mine <- flags[flags$concept %in% c("mail_returned", "mail_rejected", "mail_counted"), ]
@@ -107,12 +107,13 @@ sw <- flags[flags$check == "year_over_year_swing", ]
 head(sort(table(sw$concept), decreasing = TRUE), 5)
 ```
 
-Mail items dominate, and they should: between 2016 and 2024 this panel spans the
-2020 surge in mail voting and the partial reversion after it, which really did
-move many jurisdictions by more than tenfold. `reg_confirmations_sent` is lumpy
-for a different and equally ordinary reason, since list-maintenance mailings run
-on a multi-year cycle rather than every election. Neither pattern is a data
-problem. If your concept sits high on that list, raise the threshold rather than
+`reg_removed_no_response` leads because removals for not answering a notice come
+in multi-year cycles rather than every election. The mail items follow because
+this panel spans the 2020 surge in mail voting and the partial reversion after
+it, which really did move many jurisdictions by more than tenfold. Neither
+pattern is a data problem. A swing can also come from the survey itself:
+`reg_source_dmv` drops in several states in 2024 because automatic registrations
+got their own item that year. If your concept sits high on that list, raise the threshold rather than
 reading every row:
 
 ```{r swings-tighter}

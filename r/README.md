@@ -101,7 +101,7 @@ that don't reconcile, hard year-over-year swings, and the verified statewide
 reporting anomalies that pass every arithmetic check (Oregon's 2018 mail
 disposition numbers are the standing example).
 
-It returns a lot of rows, 16,249 over all five cycles, and most of them are
+It returns a lot of rows, 25,822 over all five cycles, and most of them are
 ordinary reporting differences rather than anything you need to act on. Filter to
 your concepts, then sort by `state_share` within one `kind`. That column is how
 much of its state's total for that concept the flagged jurisdiction holds, which
@@ -211,6 +211,16 @@ signature), so they are expected to sum to less than `mail_rejected` and
 `eavs_flags()` only checks that they do not exceed it. And 2016 collects no mail
 rejection reasons at all, so those columns are absent from any panel that
 includes it.
+
+Registration sources (`reg_source_*`) need one adjustment across years. In 2024
+the EAC gave automatic registration its own item; before that, those
+registrations were counted under the agency they came through, mostly motor
+vehicle offices. So `reg_source_dmv` falls in 2024 for a survey reason. For a
+series, add `reg_source_automatic` to it, as the EAC recommends. Use
+`rowSums(..., na.rm = TRUE)`, not `+`, because automatic
+registration is missing wherever a state has none. (`rowSums()` returns 0 where
+both are missing, so set those back to `NA`.) Every concept's
+`note` in `eavs_items()` records changes like this one.
 
 One more caution about looking for a concept. The survey's total registration
 figure is `reg_eligible_total` (`A1a`, "Total Registered Voters", the same code in

@@ -179,6 +179,96 @@ reg_same_day,2018,A2a,Total New Same Day Registrations,high,A2a='Total New Same 
 reg_same_day,2020,A2a,A2a Total SDR,high,A2a. Stable 2018-2024.
 reg_same_day,2022,A2a,A2a Total SDR,high,A2a. Stable 2018-2024.
 reg_same_day,2024,A2a,A2a Total SDR,high,"A2a. Stable 2018-2024. Counts forms received on days when a voter could both register and vote, including states allowing it only for President."
+reg_source_mail,2016,A6a,"A6a. Total forms: mail, fax or email",high,TRAP: A6a from 2018 on is a duplicate-registrations item. KNOWN ANOMALY: all 169 Connecticut towns report this equal to their total from every source; see known_anomalies.
+reg_source_mail,2018,A4a,Total forms: Mail,high,TRAP: A4a-2016='Same day registration forms: Total'.
+reg_source_mail,2020,A4a,A4a Mail Total,high,TRAP: A4a-2016='Same day registration forms: Total'.
+reg_source_mail,2022,A4a,A4a Mail Total,high,TRAP: A4a-2016='Same day registration forms: Total'.
+reg_source_mail,2024,A4a,A4a Mail Total,high,TRAP: A4a-2016='Same day registration forms: Total'.
+reg_source_in_person,2016,A6b,A6b. Total forms: election/registrar's office,high,TRAP: A6b from 2018 on is a duplicate-registrations item.
+reg_source_in_person,2018,A4b,Total forms: In-person,high,
+reg_source_in_person,2020,A4b,A4b In-person Total,high,
+reg_source_in_person,2022,A4b,A4b In-person Total,high,
+reg_source_in_person,2024,A4b,A4b In-person Total,high,
+reg_source_online,2016,A6c,A6c. Total forms: internet,high,TRAP: A6c from 2018 on is a duplicate-registrations item.
+reg_source_online,2018,A4c,Total forms: Online,high,
+reg_source_online,2020,A4c,A4c Online Total,high,
+reg_source_online,2022,A4c,A4c Online Total,high,
+reg_source_online,2024,A4c,A4c Online Total,high,
+reg_source_automatic,2016,,,high,"Not asked before 2024. Automatic registrations were counted under the agency they came through, mostly reg_source_dmv."
+reg_source_automatic,2018,,,high,"Not asked before 2024. Automatic registrations were counted under the agency they came through, mostly reg_source_dmv."
+reg_source_automatic,2020,,,high,"Not asked before 2024. Automatic registrations were counted under the agency they came through, mostly reg_source_dmv."
+reg_source_automatic,2022,,,high,"Not asked before 2024. Automatic registrations were counted under the agency they came through, mostly reg_source_dmv."
+reg_source_automatic,2024,A4d,A4d Automatic Total,high,New item in 2024. TRAP: A4d-2018/2020/2022 is motor vehicle offices.
+reg_source_dmv,2016,A6d,A6d. Total forms: DMV,high,"Includes automatic registrations, which had no item of their own before 2024. TRAP: A6d from 2018 on is a duplicate-registrations item."
+reg_source_dmv,2018,A4d,Total forms: DMV,high,"Includes automatic registrations, which had no item of their own before 2024. TRAP: A4d-2024='Automatic Total'."
+reg_source_dmv,2020,A4d,A4d DMV Total,high,"Includes automatic registrations, which had no item of their own before 2024. TRAP: A4d-2024='Automatic Total'."
+reg_source_dmv,2022,A4d,A4d DMV Total,high,"Includes automatic registrations, which had no item of their own before 2024. TRAP: A4d-2024='Automatic Total'."
+reg_source_dmv,2024,A4e,A4e DMV Total,high,"Excludes automatic registrations, which earlier years counted here. For a cross-year series add reg_source_automatic, as the EAC recommends (2024 Comprehensive Report, p. 142). Code moved A4d->A4e in 2024."
+reg_source_public_assistance,2016,A6e,A6e. Total forms: public assistance office,high,TRAP: A6e from 2018 on is a duplicate-registrations item.
+reg_source_public_assistance,2018,A4e,Total forms: NVRA Mandated,high,TRAP: A4e-2024='DMV Total'.
+reg_source_public_assistance,2020,A4e,A4e NVRA Mandated Total,high,TRAP: A4e-2024='DMV Total'.
+reg_source_public_assistance,2022,A4e,A4e NVRA Mandated Total,high,TRAP: A4e-2024='DMV Total'.
+reg_source_public_assistance,2024,A4f,A4f NVRA Mandated Total,high,"Code moved A4e->A4f in 2024, when automatic registration was inserted at A4d."
+reg_source_disability_agency,2016,A6f,A6f. Total forms: disabilities agency,high,TRAP: A6f from 2018 on is a duplicate-registrations item.
+reg_source_disability_agency,2018,A4f,Total forms: Agencies Serving Persons with Disabilities,high,TRAP: A4f-2024='NVRA Mandated Total'.
+reg_source_disability_agency,2020,A4f,A4f Disabilities Agency Total,high,TRAP: A4f-2024='NVRA Mandated Total'.
+reg_source_disability_agency,2022,A4f,A4f Disabilities Agency Total,high,TRAP: A4f-2024='NVRA Mandated Total'.
+reg_source_disability_agency,2024,A4g,A4g Disabilities Agency Total,high,"Code moved A4f->A4g in 2024, when automatic registration was inserted at A4d."
+reg_source_armed_forces,2016,A6g,A6g. Total forms: military recruitment office,high,TRAP: A6g from 2018 on is a duplicate-registrations item.
+reg_source_armed_forces,2018,A4g,Total forms: Armed Forces Offices,high,TRAP: A4g-2024='Disabilities Agency Total'.
+reg_source_armed_forces,2020,A4g,A4g Armed Forces Total,high,TRAP: A4g-2024='Disabilities Agency Total'.
+reg_source_armed_forces,2022,A4g,A4g Armed Forces Total,high,TRAP: A4g-2024='Disabilities Agency Total'.
+reg_source_armed_forces,2024,A4h,A4h Armed Forces Total,high,"Code moved A4g->A4h in 2024, when automatic registration was inserted at A4d."
+reg_source_other_agency,2016,A6h,A6h. Total forms: other state agencies,high,TRAP: A6h from 2018 on is a duplicate-registrations item.
+reg_source_other_agency,2018,A4h,Total forms: Non-NVRA Mandated,high,TRAP: A4h-2024='Armed Forces Total'.
+reg_source_other_agency,2020,A4h,A4h Non-NVRA Mandated Total,high,TRAP: A4h-2024='Armed Forces Total'.
+reg_source_other_agency,2022,A4h,A4h Non-NVRA Mandated Total,high,TRAP: A4h-2024='Armed Forces Total'.
+reg_source_other_agency,2024,A4i,A4i Non-NVRA Mandated Total,high,"Code moved A4h->A4i in 2024, when automatic registration was inserted at A4d."
+reg_source_drives,2016,A6i,A6i. Total forms: registration drives,high,TRAP: A6i from 2018 on is a duplicate-registrations item.
+reg_source_drives,2018,A4i,Total forms: Registration Drives,high,TRAP: A4i-2024='Non-NVRA Mandated Total'.
+reg_source_drives,2020,A4i,A4i Registered Drives Total,high,TRAP: A4i-2024='Non-NVRA Mandated Total'.
+reg_source_drives,2022,A4i,A4i Registered Drives Total,high,TRAP: A4i-2024='Non-NVRA Mandated Total'.
+reg_source_drives,2024,A4j,A4j Registration Drives Total,high,"Code moved A4i->A4j in 2024, when automatic registration was inserted at A4d."
+reg_source_polling_place,2016,,,high,Not asked before 2024.
+reg_source_polling_place,2018,,,high,Not asked before 2024.
+reg_source_polling_place,2020,,,high,Not asked before 2024.
+reg_source_polling_place,2022,,,high,Not asked before 2024.
+reg_source_polling_place,2024,A4k,A4k Polling Places Total,high,New item in 2024. TRAP: A4k-2018/2020/2022='Other'.
+reg_removed_moved,2016,A11b,A11b. Voters removed: moved,high,"TRAP: A11b-2024 is a reason for sending a confirmation notice, not for removal."
+reg_removed_moved,2018,A9b,Voters Removed: Moved,high,TRAP: A9b-2016 is an invalid-registrations item and A9b-2024 an other-registrations item.
+reg_removed_moved,2020,A9b,A9b Removed Moved,high,TRAP: A9b-2016 is an invalid-registrations item and A9b-2024 an other-registrations item.
+reg_removed_moved,2022,A9b,A9b Removed Moved,high,TRAP: A9b-2016 is an invalid-registrations item and A9b-2024 an other-registrations item.
+reg_removed_moved,2024,A12b,A12b Removed Moved,high,Code path: A11b(2016)->A9b(2018-2022)->A12b(2024).
+reg_removed_death,2016,A11c,A11c. Voters removed: death,high,"TRAP: A11c-2024 is a reason for sending a confirmation notice, not for removal."
+reg_removed_death,2018,A9c,Voters Removed: Death,high,TRAP: A9c-2016 is an invalid-registrations item and A9c-2024 an other-registrations item.
+reg_removed_death,2020,A9c,A9c Removed Death,high,TRAP: A9c-2016 is an invalid-registrations item and A9c-2024 an other-registrations item.
+reg_removed_death,2022,A9c,A9c Removed Death,high,TRAP: A9c-2016 is an invalid-registrations item and A9c-2024 an other-registrations item.
+reg_removed_death,2024,A12c,A12c Removed Death,high,Code path: A11c(2016)->A9c(2018-2022)->A12c(2024).
+reg_removed_felony,2016,A11d,A11d. Voters removed: felony,high,"TRAP: A11d-2024 is a reason for sending a confirmation notice, not for removal."
+reg_removed_felony,2018,A9d,Voters Removed: Felony,high,TRAP: A9d-2016 is an invalid-registrations item and A9d-2024 an other-registrations item.
+reg_removed_felony,2020,A9d,A9d Removed Felony,high,TRAP: A9d-2016 is an invalid-registrations item and A9d-2024 an other-registrations item.
+reg_removed_felony,2022,A9d,A9d Removed Felony,high,TRAP: A9d-2016 is an invalid-registrations item and A9d-2024 an other-registrations item.
+reg_removed_felony,2024,A12d,A12d Removed Felony,high,Code path: A11d(2016)->A9d(2018-2022)->A12d(2024).
+reg_removed_no_response,2016,A11e,A11e. Voters removed: failed to respond to notice and no vote in last 2 election,high,"TRAP: A11e-2024 is a reason for sending a confirmation notice, not for removal."
+reg_removed_no_response,2018,A9e,Voters Removed: Fail to Respond,high,TRAP: A9e-2016 is an invalid-registrations item and A9e-2024 an other-registrations item.
+reg_removed_no_response,2020,A9e,A9e Removed Fail Response,high,TRAP: A9e-2016 is an invalid-registrations item and A9e-2024 an other-registrations item.
+reg_removed_no_response,2022,A9e,A9e Removed Fail Response,high,TRAP: A9e-2016 is an invalid-registrations item and A9e-2024 an other-registrations item.
+reg_removed_no_response,2024,A12e,A12e Removed Fail Response,high,Code path: A11e(2016)->A9e(2018-2022)->A12e(2024).
+reg_removed_incompetent,2016,A11f,A11f. Voters removed: declaired mentally incompetent,high,"TRAP: A11f-2024 is a reason for sending a confirmation notice, not for removal."
+reg_removed_incompetent,2018,A9f,Voters Removed: Declared Mentally Incompetent,high,TRAP: A9f-2016 is an invalid-registrations item and A9f-2024 an other-registrations item.
+reg_removed_incompetent,2020,A9f,A9f Removed Mentally Incompetent,high,TRAP: A9f-2016 is an invalid-registrations item and A9f-2024 an other-registrations item.
+reg_removed_incompetent,2022,A9f,A9f Removed Mentally Incompetent,high,TRAP: A9f-2016 is an invalid-registrations item and A9f-2024 an other-registrations item.
+reg_removed_incompetent,2024,A12f,A12f Removed Incompetent to Vote,high,Code path: A11f(2016)->A9f(2018-2022)->A12f(2024).
+reg_removed_request,2016,A11g,A11g. Voters removed: voter requested for other reason,high,"Asked as a request for reasons other than felony conviction, mental status, or moving. TRAP: A11g-2024 is a reason for sending a confirmation notice, not for removal."
+reg_removed_request,2018,A9g,Voters Removed: Voter Request,high,TRAP: A9g-2016 is an invalid-registrations item and A9g-2024 an other-registrations item.
+reg_removed_request,2020,A9g,A9g Removed Voter Request,high,TRAP: A9g-2016 is an invalid-registrations item and A9g-2024 an other-registrations item.
+reg_removed_request,2022,A9g,A9g Removed Voter Request,high,TRAP: A9g-2016 is an invalid-registrations item and A9g-2024 an other-registrations item.
+reg_removed_request,2024,A12g,A12g Removed Voter Request,high,Code path: A11g(2016)->A9g(2018-2022)->A12g(2024).
+reg_removed_duplicate,2016,,,high,Not asked before 2024.
+reg_removed_duplicate,2018,,,high,Not asked before 2024.
+reg_removed_duplicate,2020,,,high,Not asked before 2024.
+reg_removed_duplicate,2022,,,high,Not asked before 2024.
+reg_removed_duplicate,2024,A12h,A12h Removed Duplicate Records,high,"New item in 2024. Counts duplicate records removed, not those merged or linked (A13a)."
 state_abbr,2016,State,,high,
 state_abbr,2018,State_Abbr,,high,
 state_abbr,2020,State_Abbr,,high,
