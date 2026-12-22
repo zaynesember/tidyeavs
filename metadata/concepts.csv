@@ -12,6 +12,24 @@ reg_new_valid,A,New valid registrations,form_ValidReg,TRUE
 reg_rejected,A,Registration forms invalid or rejected,form_Rejected,TRUE
 reg_removed_total,A,Voters removed from the rolls (total),totalRemoved,TRUE
 reg_same_day,A,Same-day and Election Day registrations,,TRUE
+reg_source_mail,A,"Registrations by mail, fax, or email",sourceForm_mailFaxEmail,TRUE
+reg_source_in_person,A,Registrations in person at an election office,sourceForm_InPerson,TRUE
+reg_source_online,A,Registrations online,sourceForm_Internet,TRUE
+reg_source_automatic,A,Automatic voter registrations,sourceForm_Automatic,TRUE
+reg_source_dmv,A,Registrations at motor vehicle offices,sourceForm_DMV,TRUE
+reg_source_public_assistance,A,Registrations at public assistance offices,sourceForm_PublicAssist,TRUE
+reg_source_disability_agency,A,Registrations at agencies serving people with disabilities,sourceForm_Disability,TRUE
+reg_source_armed_forces,A,Registrations at armed forces recruitment offices,sourceForm_ArmedForces,TRUE
+reg_source_other_agency,A,Registrations at other state agencies (not NVRA-mandated),sourceForm_StateAgencies,TRUE
+reg_source_drives,A,Registrations from registration drives,sourceForm_Advocacy,TRUE
+reg_source_polling_place,A,Registrations at polling places,sourceForm_PollingPlace,TRUE
+reg_removed_moved,A,Voters removed: moved out of the jurisdiction,removed_Moved,TRUE
+reg_removed_death,A,Voters removed: death,removed_Death,TRUE
+reg_removed_felony,A,Voters removed: disqualifying felony conviction,removed_Felony,TRUE
+reg_removed_no_response,A,Voters removed: no response to notice and no recent vote,removed_NoResponse,TRUE
+reg_removed_incompetent,A,Voters removed: declared mentally incompetent,removed_MentalIncom,TRUE
+reg_removed_request,A,Voters removed: at the voter's request,removed_VoterRequest,TRUE
+reg_removed_duplicate,A,Voters removed: duplicate record,removed_DupRec,TRUE
 fwab_counted,B,Federal write-in absentee ballots counted,totalFwabCount,TRUE
 fwab_returned,B,Federal write-in absentee ballots returned,totalFwabReturn,TRUE
 uocava_counted,B,UOCAVA ballots counted,totalUocavaCount,TRUE

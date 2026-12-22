@@ -23,7 +23,7 @@ years <- c(2016, 2018, 2020, 2022, 2024)
 panel <- eavs_load(years, quiet = TRUE)
 flags <- suppressMessages(eavs_flags(panel))
 nrow(flags)
-#> [1] 17267
+#> [1] 25822
 ```
 
 That is a lot of flags, so the first job is triage rather than reading.
@@ -42,12 +42,12 @@ changing, so this count is small on purpose.
 table(flags$kind)
 #> 
 #> known_anomaly           sum         swing 
-#>           171          3809         13287
+#>           340          4450         21032
 ```
 
 A **sum** flag says subparts add up past their total. A **swing** flag says a
 value moved implausibly against the same jurisdiction's previous cycle. A
-**known_anomaly** flag says something no arithmetic can catch: a state answered
+**known_anomaly** flag says something arithmetic often cannot: a state answered
 a question in a way that makes its value incomparable, verified against the
 published file and recorded in `eavs_known_anomalies`.
 
@@ -57,7 +57,7 @@ check's `note` spells out.
 
 ## Triage: filter to your concepts first
 
-Nobody reads 16,000 flags. Filter to the concepts your analysis touches:
+Nobody reads 25,000 flags. Filter to the concepts your analysis touches:
 
 
 ``` r
@@ -116,18 +116,18 @@ convention helps:
 ``` r
 ka <- flags[flags$kind == "known_anomaly", ]
 unique(ka[, c("year", "state_abbr", "concept")])
-#> # A tibble: 3 × 3
+#> # A tibble: 4 × 3
 #>    year state_abbr concept          
 #>   <dbl> <chr>      <chr>            
-#> 1  2018 IA         polling_places_ed
-#> 2  2018 OR         mail_counted     
-#> 3  2018 OR         mail_rejected
+#> 1  2016 CT         reg_source_mail  
+#> 2  2018 IA         polling_places_ed
+#> 3  2018 OR         mail_counted     
+#> 4  2018 OR         mail_rejected
 cat(strwrap(unique(ka$note)[1], 78), sep = "\n")
-#> All 99 Iowa counties report this item exactly equal to their Election Day
-#> in-person voters (F1b), county by county, putting the 2018 national total
-#> near 1.02M against 95k-107k in every other cycle. The state's 2018
-#> polling-place counts are not comparable to its other years or to other
-#> states.
+#> All 169 Connecticut towns report mail registrations equal to their total from
+#> every source: 996,091 statewide, with another 733,538 listed under the other
+#> sources. In 2018-2024 the state reports 88,113 to 381,409 by mail. The 2016
+#> value reads as a total rather than a mail count.
 ```
 
 Treat a `known_anomaly` row as a stop sign for that state-year, and read the
@@ -144,18 +144,19 @@ ordinary things:
 sw <- flags[flags$check == "year_over_year_swing", ]
 head(sort(table(sw$concept), decreasing = TRUE), 5)
 #> 
-#>           mail_counted       mail_transmitted         partic_by_mail 
-#>                   1587                   1503                   1441 
-#>          mail_returned reg_confirmations_sent 
-#>                   1384                    787
+#> reg_removed_no_response            mail_counted        mail_transmitted 
+#>                    1703                    1587                    1503 
+#>          partic_by_mail           mail_returned 
+#>                    1441                    1384
 ```
 
-Mail items dominate, and they should: between 2016 and 2024 this panel spans the
-2020 surge in mail voting and the partial reversion after it, which really did
-move many jurisdictions by more than tenfold. `reg_confirmations_sent` is lumpy
-for a different and equally ordinary reason, since list-maintenance mailings run
-on a multi-year cycle rather than every election. Neither pattern is a data
-problem. If your concept sits high on that list, raise the threshold rather than
+`reg_removed_no_response` leads because removals for not answering a notice come
+in multi-year cycles rather than every election. The mail items follow because
+this panel spans the 2020 surge in mail voting and the partial reversion after
+it, which really did move many jurisdictions by more than tenfold. Neither
+pattern is a data problem. A swing can also come from the survey itself:
+`reg_source_dmv` drops in several states in 2024 because automatic registrations
+got their own item that year. If your concept sits high on that list, raise the threshold rather than
 reading every row:
 
 
@@ -164,7 +165,7 @@ tight <- suppressMessages(
   eavs_flags(panel, checks = NULL, anomalies = NULL, swing_factor = 50)
 )
 nrow(tight)
-#> [1] 3569
+#> [1] 7323
 ```
 
 A `dropped_to_zero` flag is split out separately, because a fall to zero would

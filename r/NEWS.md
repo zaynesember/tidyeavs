@@ -1,3 +1,17 @@
+# tidyeavs (development version)
+
+* 18 new concepts: where registrations came from (`reg_source_*`, 11) and why
+  voters were removed from the rolls (`reg_removed_*`, 7). Automatic
+  registration, polling places, and duplicate-record removals are 2024 only,
+  because the survey did not ask about them before.
+* `reg_source_dmv` is not comparable between 2024 and earlier years on its own.
+  Automatic registrations were counted there until 2024, when they got their own
+  item. Add `reg_source_automatic` for a series.
+* `eavs_flags()` gains two checks, that sources do not sum past the forms
+  received and removal reasons do not sum past the total removed, and a known
+  anomaly: Connecticut 2016 reports mail registrations equal to its total from
+  every source.
+
 # tidyeavs 0.2.0
 
 * New `eavs_join()` (Python: `tidyeavs.join()`), a checked left join for

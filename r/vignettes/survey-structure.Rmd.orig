@@ -115,7 +115,7 @@ panel unless you know to expect it.
 
 ## The other 500 columns
 
-The dictionary covers around 40 concepts, not the roughly 540 columns each file
+The dictionary covers around 80 concepts, not the roughly 540 columns each file
 carries. That is a curation choice, not a restriction: everything else is still
 available, and the decoding that makes EAVS usable applies to all of it.
 
@@ -129,12 +129,12 @@ sum(vapply(decoded, is.numeric, logical(1)))
 `eavs_read()` returns the file exactly as published, every column as text, so
 FIPS codes keep their leading zeros. `eavs_recode_missing()` then decodes
 sentinels across every numeric item, whether or not it is in the crosswalk.
-Registration forms by source are a good example of something researchers often
-want and the crosswalk does not carry:
+The reasons confirmation notices were sent, new in 2024, are an example of
+something the crosswalk does not carry:
 
 ```{r reasons}
-sources <- c(A4d = "automatic", A4e = "motor vehicle", A4f = "public assistance")
-sapply(names(sources), function(cd) sum(decoded[[cd]], na.rm = TRUE))
+reasons <- c(A11b = "may have moved", A11c = "has not voted", A11j = "routine mailing")
+sapply(names(reasons), function(cd) sum(decoded[[cd]], na.rm = TRUE))
 ```
 
 `eavs_missing_status()` works on these too, and once a column is attached to a
@@ -143,8 +143,8 @@ numeric column:
 
 ```{r attach}
 tidy <- eavs_harmonize(decoded, year = 2024)
-tidy$automatic_reg <- decoded$A4d[match(tidy$fips_code, raw$FIPSCode)]
-head(eavs_rate(tidy, "automatic_reg", "reg_forms_received")[, c("state_abbr", "rate", "n_both")], 3)
+tidy$notices_routine <- decoded$A11j[match(tidy$fips_code, raw$FIPSCode)]
+head(eavs_rate(tidy, "notices_routine", "reg_confirmations_sent")[, c("state_abbr", "rate", "n_both")], 3)
 ```
 
 That `match()` is safe here only because no 2024 code is shared. In 2020 and 2022
@@ -174,15 +174,15 @@ grep("^A2", names(eavs_read(2016, quiet = TRUE)), value = TRUE)
 grep("^A2", names(raw), value = TRUE)
 ```
 
-Registration sources are `A4a`–`A4n` from 2018 on, but `A4a` in 2016 is same-day
-registration, an unrelated item. If you are doing single-year work on an
+The notice reasons above are `A11` in 2024, but `A11` in 2016 is why voters were
+removed, an unrelated block. If you are doing single-year work on an
 uncurated item, the package already handles the hard part. If you are building a
 cross-year series from one, verify each year's code against that year's codebook
 rather than against the neighbouring year, and consider whether the concept
 belongs in the crosswalk instead.
 
 One thing the package does not give you for these columns is a label. Only
-crosswalked concepts carry `codebook_label`, so identifying `A4d` in each cycle
+crosswalked concepts carry `codebook_label`, so identifying `A11b` in each cycle
 means opening the EAC's codebook for that cycle, a separate document per year
 from <https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys>.
 There is no `confidence` rating on a judgment you make yourself, either.

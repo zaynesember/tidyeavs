@@ -24,7 +24,7 @@ eavs_known_anomalies
 \description{
 Statewide reporting conventions, verified against the published files, that
 make one state's value for a concept-year not comparable to its other years.
-Arithmetic checks cannot catch these, because the numbers reconcile
+Arithmetic checks usually miss these, because the numbers reconcile
 internally: in 2018 all 99 Iowa counties report Election Day polling places
 equal to their Election Day voters, and all 36 Oregon counties answer the
 mail counted and rejected items for a small subset of ballots. Both are how a

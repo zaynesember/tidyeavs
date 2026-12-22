@@ -67,6 +67,12 @@ metric_value <- function(panel, metric) {
     uocava_returned_rate = pair_rate(panel, "uocava_returned", "uocava_transmitted"),
     uocava_counted_rate = pair_rate(panel, "uocava_counted", "uocava_returned"),
     uocava_rejected_rate = pair_rate(panel, "uocava_rejected", "uocava_returned"),
+    reg_source_dmv = sum(panel$reg_source_dmv, na.rm = TRUE),
+    reg_source_automatic = sum(panel$reg_source_automatic, na.rm = TRUE),
+    reg_removed_no_response_share =
+      pair_rate(panel, "reg_removed_no_response", "reg_removed_total"),
+    reg_removed_moved_share =
+      pair_rate(panel, "reg_removed_moved", "reg_removed_total"),
     reg_new_valid_share = pair_rate(panel, "reg_new_valid", "reg_forms_received"),
     partic_in_person_ed_share = mode_share(panel, "partic_in_person_ed"),
     NULL
@@ -101,6 +107,8 @@ test_that("published EAC report totals are reproduced", {
       expect_gt(got, row$value, label = label)
     } else if (row$relation == "lt") {
       expect_lt(got, row$value, label = label)
+    } else if (row$relation == "eq") {
+      expect_equal(got, row$value, label = label)
     } else {
       stop("unknown relation: ", row$relation)
     }

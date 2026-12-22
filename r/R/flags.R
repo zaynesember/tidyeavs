@@ -4,8 +4,8 @@
 #' per flagged observation. Three kinds: subparts summing past a total (see
 #' [eavs_checks]), a value swinging by more than `swing_factor` against the same
 #' jurisdiction's previous cycle, and the reporting anomalies recorded in
-#' [eavs_known_anomalies], which arithmetic cannot catch because the numbers
-#' reconcile internally.
+#' [eavs_known_anomalies], which arithmetic often cannot catch because the
+#' numbers reconcile internally.
 #'
 #' @section These are flags, not errors:
 #' A flag says two reported numbers do not reconcile arithmetically. It does not

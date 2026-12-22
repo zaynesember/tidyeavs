@@ -20,7 +20,7 @@ library(tidyeavs)
 
 panel <- eavs_load(c(2016, 2018, 2020, 2022, 2024), quiet = TRUE)
 dim(panel)
-#> [1] 32308    68
+#> [1] 32308    86
 ```
 
 One row per jurisdiction per year, with harmonized column names. The first call

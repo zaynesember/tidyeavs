@@ -48,7 +48,7 @@ relocating any loose files already listed.
 ## Current state
 
 `R CMD check` passes clean (0 errors / 0 warnings / 0 notes) at version 0.2.0.
-Python: 146 tests pass, of which 26 need a populated cache (integration +
+Python: 154 tests pass, of which 32 need a populated cache (integration +
 published-totals). Both verified end to
 end against the published record (row counts per year, mail-rejection rates
 ~0.8–1.5%, UOCAVA rejection, drop boxes appearing only 2022+).
@@ -124,7 +124,8 @@ published-totals tests, and the four R vignettes.
 Remaining (approach notes below): Python packaging polish, and the concept
 additions the 2026-07-30 audit ranked after SDR and precincts (mail rejection
 reasons highest value; registration sources, removal reasons, and provisional
-reasons behind it).
+reasons behind it). Registration sources and removal reasons went in
+2026-12-21 (section below), which finishes that list.
 
 ## How it fits together
 
@@ -317,7 +318,7 @@ reporting conventions that reconcile arithmetically, so no sum check can fire
 on them, sourced from `metadata/known_anomalies.csv` and shipped as
 `eavs_known_anomalies` / `tidyeavs.known_anomalies()`. One flag per reported
 observation in the anomaly's state-year-concept; `threshold`/`excess`/
-`n_parts_reported` are `NA`. Three rows so far, each verified against the
+`n_parts_reported` are `NA`. Four rows so far (the fourth is under registration sources below), each verified against the
 published file with the evidence cited in `source`:
 
 - **IA 2018 `polling_places_ed`**: all 99 counties report D4a exactly equal to
@@ -338,7 +339,7 @@ time, same as checks.
 
 **Every sum check has one shape**—the concepts in `parts` must not sum past
 `total`—which covers both orderings (one part) and subparts-versus-total
-(several). The eleven checks live in `metadata/checks.csv`, shared so a check
+(several). The thirteen checks live in `metadata/checks.csv`, shared so a check
 cannot exist in one language only, and ship as `eavs_checks` /
 `tidyeavs.checks()`. `data-raw/checks.R` validates them against the dictionary,
 so a check naming a concept that does not exist fails the build rather than
@@ -558,6 +559,38 @@ authoritative for everything else. That is the direct answer to the ~0.8%
 participation double-count noted below; we still flag rather than correct, but
 the question is no longer open.
 
+## Registration sources and removal reasons (done 2026-12-21)
+
+18 concepts: `reg_source_*` (11, forms received by source) and `reg_removed_*`
+(7). The Other lines are not curated in either block, and neither are the
+by-source breakdowns of new, duplicate, invalid, or updated registrations.
+
+- **`A4d` is the trap.** It is motor vehicle offices in 2018–2022 and automatic
+  registration in 2024, and everything after it shifts one letter. 2016 uses the
+  `A6` block, which means duplicate registrations from 2018 on.
+- **`reg_source_dmv` breaks in 2024 on content, not only on code.** It included
+  automatic registrations until then. The EAC recommends combining the two across
+  years (2024 Comprehensive Report, p. 142). We map both, say so in `note`, and
+  leave the adding to the user.
+- **Removal reasons** run `A11` (2016) → `A9` (2018–2022) → `A12` (2024), letters
+  stable. `A11` in 2024 is why confirmation notices were sent.
+- `reg_source_automatic`, `reg_source_polling_place`, and `reg_removed_duplicate`
+  are 2024 only.
+- **Connecticut 2016 `reg_source_mail`** is the fourth known anomaly: all 169
+  towns report it equal to their total (`A6a` = `A5a`, 996,091). Unlike the other
+  three, a sum check also fires on it; the entry is what marks it in
+  `eavs_rate()`.
+
+Verified: the 2024 motor vehicle and automatic totals equal the EAC's printed
+31,829,586 and 26,099,956 exactly, which is why `reference_totals.csv` gained an
+`eq` relation. Reasons exceed their total in 0.05–0.29% of jurisdiction-years and
+sources in 0.9–2.7%, the high end being Connecticut and Florida 2016. R and
+Python re-diffed over 2016+2018, 2020+2022, and 2022+2024: 0 differing cells
+outside `note`.
+
+Flag volume rose again (4,820 on 2022+2024), nearly all swings, for the reason
+given above for the rejection reasons.
+
 ## Data model
 
 **`eavs_manifest`**—one row per downloadable file. Columns: `survey`
@@ -587,11 +620,11 @@ Columns: `concept` (stable snake_case), `concept_label`, `section` (`A`–`F`, o
 `id`), `year`, `code` (raw variable that year, or `NA` if not collected),
 `codebook_label` (that year's label, kept as provenance), `epi_name` (the MIT
 EPI's name), `note` (caveats, especially trap warnings), `confidence`
-(`high`/`medium`/`low`). Curated: 66 concepts spanning registration, mail,
+(`high`/`medium`/`low`). Curated: 84 concepts spanning registration, mail,
 UOCAVA, provisional, participation, polling places, drop boxes, curing, and the
 mail and provisional rejection-reason blocks—**not** all ~400 columns. Four of
-the 66 are identifier rows (`fips_code`, `jurisdiction_name`, `state_abbr`,
-`state_name`), so a user counting data concepts finds 62; say 66 or 62 depending
+the 84 are identifier rows (`fips_code`, `jurisdiction_name`, `state_abbr`,
+`state_name`), so a user counting data concepts finds 80; say 84 or 80 depending
 on which you mean, and don't quote "41" (pre-2026-07-31). EAVS only for now; the
 Policy Survey isn't in the dictionary yet.
 

@@ -17,8 +17,8 @@ def test_metadata_dir_is_found():
 
 def test_dictionary_shape():
     d = tidyeavs.dictionary()
-    assert len(d) == 330
-    assert d["concept"].nunique() == 66
+    assert len(d) == 420
+    assert d["concept"].nunique() == 84
     assert list(d.columns) == [
         "concept",
         "concept_label",
@@ -119,7 +119,7 @@ def test_set_metadata_dir_rejects_a_bad_path(tmp_path):
     finally:
         tidyeavs.set_metadata_dir(None)
     # Restored, so the real crosswalk loads again.
-    assert len(tidyeavs.dictionary()) == 330
+    assert len(tidyeavs.dictionary()) == 420
 
 
 def test_wheel_force_include_covers_every_runtime_metadata_file():
@@ -145,3 +145,21 @@ def test_wheel_force_include_covers_every_runtime_metadata_file():
             f"{name} is described in schema.json but not force-included in "
             "pyproject.toml; an installed wheel would crash reading it."
         )
+
+
+def test_registration_sources_shift_when_automatic_is_inserted():
+    """A4d is motor vehicle offices through 2022 and automatic registration in 2024."""
+    d = tidyeavs.dictionary().set_index(["concept", "year"])["code"]
+    assert d["reg_source_dmv", 2016] == "A6d"
+    assert d["reg_source_dmv", 2022] == "A4d"
+    assert d["reg_source_automatic", 2024] == "A4d"
+    assert d["reg_source_dmv", 2024] == "A4e"
+    assert pd.isna(d["reg_source_automatic", 2022])
+
+
+def test_removal_reasons_follow_their_total():
+    """Each reason sits in the same block as reg_removed_total, every year."""
+    d = tidyeavs.dictionary()
+    block = d["code"].str.extract(r"^(A\d+)", expand=False)
+    reasons = d["concept"].str.startswith("reg_removed_") & d["code"].notna()
+    assert block[reasons].groupby(d.loc[reasons, "year"]).nunique().eq(1).all()
